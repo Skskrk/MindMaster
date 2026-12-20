@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mind Master</string>
+    <string name="title_activity_main">Mind Master</string>
+    <string name="package_name">com.mindmaster.puzzle</string>
+    <string name="custom_url_scheme">com.mindmaster.puzzle</string>
+</resources>

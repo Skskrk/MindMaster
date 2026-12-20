@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<title>Mind Master</title>
+<style>
+:root{--bg:#10131b;--panel:#191e2a;--panel2:#222938;--text:#f4f6fb;--muted:#9ba5b7;--accent:#b8f36b;--accent2:#8cc84b;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#293447 0,#10131b 48%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.app{max-width:520px;margin:auto;min-height:100vh;padding:22px 18px 30px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;margin:6px 0 26px}.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.5px;font-size:20px}.logo{width:36px;height:36px;border-radius:12px;background:var(--accent);color:#17200e;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 5px 20px #b8f36b33}
+.pill{background:#ffffff0d;border:1px solid #ffffff14;padding:8px 12px;border-radius:999px;color:var(--muted);font-size:12px}.pill b{color:var(--text)}
+.hero{margin-bottom:20px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.hero h1{font-size:32px;line-height:1.08;letter-spacing:-1.4px;margin:9px 0}.hero p{color:var(--muted);font-size:14px;margin:0;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:15px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px}
+.card{background:linear-gradient(145deg,#202838,#171d28);border:1px solid #ffffff14;border-radius:24px;padding:20px;box-shadow:0 18px 50px #0003}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.progress{height:5px;background:#ffffff14;border-radius:9px;margin:12px 0 24px;overflow:hidden}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+.question{font-size:21px;letter-spacing:-.5px;font-weight:750;text-align:center;margin:12px 0 7px}.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:22px}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.answer{min-height:76px;border:1px solid #ffffff18;background:#ffffff08;border-radius:16px;color:var(--text);font-size:25px;font-weight:750;transition:.15s}.answer:active{transform:scale(.97)}.answer.correct{border-color:var(--accent);background:#b8f36b20;color:var(--accent)}.answer.wrong{border-color:var(--danger);background:#ff777720}
+.actions{display:flex;gap:10px;margin-top:16px}.secondary,.primary{border:0;border-radius:14px;padding:13px 16px;font-weight:750}.secondary{background:#ffffff0d;color:var(--text);border:1px solid #ffffff16;flex:1}.primary{background:var(--accent);color:#17200e;flex:1}.primary:disabled{opacity:.4;cursor:not-allowed}
+.message{min-height:22px;text-align:center;font-size:13px;color:var(--muted);margin-top:13px}.message.good{color:var(--accent)}.message.bad{color:var(--danger)}
+.footer{margin-top:auto;text-align:center;color:#778195;font-size:11px;padding-top:24px}
+.overlay{position:fixed;inset:0;background:#080b11d9;display:none;align-items:center;justify-content:center;padding:22px;z-index:5}.modal{width:100%;max-width:390px;background:#1b2230;border:1px solid #ffffff1c;border-radius:24px;padding:24px;text-align:center}.modal h2{margin:4px 0 8px}.modal p{color:var(--muted);font-size:14px;line-height:1.5}.modal .primary{width:100%;margin-top:10px}
+@media(min-width:520px){.app{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">M</div>Mind Master</div><div class="pill">★ <b id="coins">0</b> points</div></header>
+<section class="hero"><div class="eyebrow">A little challenge every day</div><h1>Train your mind.<br>Beat your best.</h1><p>Find the one that doesn't belong. Stay sharp, move fast, and build your streak.</p></section>
+<div class="stats"><div class="stat"><small>LEVEL</small><strong id="levelStat">1</strong></div><div class="stat"><small>BEST STREAK</small><strong id="streakStat">0</strong></div><div class="stat"><small>BEST SCORE</small><strong id="bestStat">0</strong></div></div>
+<main class="card">
+<div class="topline"><span id="levelLabel">LEVEL 01</span><span>⏱ <b id="timer">20</b>s</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="question" id="question">Find the different symbol</div><div class="sub" id="sub">Tap the one that is different.</div>
+<div class="answers" id="answers"></div>
+<div class="message" id="message">Trust your first instinct.</div>
+<div class="actions"><button class="secondary" id="hint">Hint · 10 pts</button><button class="primary" id="next" disabled>Continue</button></div>
+</main>
+<div class="footer">MINDFUL PLAY · MADE TO KEEP YOU THINKING</div>
+</div>
+<div class="overlay" id="overlay"><div class="modal"><div class="eyebrow" id="modalEyebrow">NICE WORK</div><h2 id="modalTitle">Level complete</h2><p id="modalText">You found the odd one out.</p><button class="primary" id="modalBtn">Play next level</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const symbols=['●','◆','▲','■','✦','⬟','♥','☀','☂','✚','⬢','✿'];
+let level=Number(localStorage.mmLevel||1),points=Number(localStorage.mmPoints||0),best=Number(localStorage.mmBest||0),streak=Number(localStorage.mmStreak||0);
+let answerIndex=0,locked=false,time=20,tick=null,roundScore=0;
+function save(){localStorage.mmLevel=level;localStorage.mmPoints=points;localStorage.mmBest=best;localStorage.mmStreak=streak}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function start(){
+ locked=false;time=Math.max(9,20-Math.floor((level-1)/4));$('timer').textContent=time;$('levelLabel').textContent='LEVEL '+String(level).padStart(2,'0');$('levelStat').textContent=level;$('coins').textContent=points;$('streakStat').textContent=streak;$('bestStat').textContent=best;$('bar').style.width=((level-1)%10*10)+'%';$('message').textContent='Trust your first instinct.';$('message').className='message';$('next').disabled=true;
+ const oddCount=level<4?4:level<9?6:8;let base=symbols[Math.floor(Math.random()*symbols.length)],odd;do{odd=symbols[Math.floor(Math.random()*symbols.length)]}while(odd===base);
+ answerIndex=Math.floor(Math.random()*oddCount);let items=Array(oddCount).fill(base);items[answerIndex]=odd;
+ $('answers').innerHTML='';items.forEach((s,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=s;b.setAttribute('aria-label','Option '+(i+1));b.onclick=()=>choose(i,b,odd);$('answers').appendChild(b)});
+ clearInterval(tick);tick=setInterval(()=>{time--;$('timer').textContent=time;if(time<=0){clearInterval(tick);if(!locked){locked=true;streak=0;$('message').textContent='Time is up. Take a breath and try again.';$('message').className='message bad';$('next').disabled=false;$('next').textContent='Try again';save()}}},1000);
+}
+function choose(i,b,odd){if(locked)return;locked=true;clearInterval(tick);if(i===answerIndex){roundScore=20+time*2;points+=roundScore;streak++;best=Math.max(best,points);$('message').textContent='Correct! +'+roundScore+' points';$('message').className='message good';b.classList.add('correct');$('next').textContent='Continue';$('next').disabled=false;save();$('coins').textContent=points;$('streakStat').textContent=streak;$('bestStat').textContent=best;}else{streak=0;b.classList.add('wrong');$('answers').children[answerIndex].classList.add('correct');$('message').textContent='Not quite. The highlighted symbol was different.';$('message').className='message bad';$('next').textContent='Try again';$('next').disabled=false;save();}}
+$('next').onclick=()=>{if($('next').textContent==='Try again'){start();return}level++;save();start()};
+$('hint').onclick=()=>{if(locked)return;if(points<10){$('message').textContent='You need 10 points for a hint.';return}points-=10;let b=$('answers').children[answerIndex];b.style.outline='2px solid var(--accent)';$('message').textContent='Hint: look closely at the shape.';$('coins').textContent=points;save()};
+start();
+</script>
+</body></html>

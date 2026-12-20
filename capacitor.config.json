@@ -1,0 +1,6 @@
+{
+  "appId": "com.mindmaster.puzzle",
+  "appName": "Mind Master",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
